@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CCI EduConnect</title>
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">🎓</span>
+            <span>CCI <b>EduConnect</b></span>
+        </a>
+        <a href="index.html" class="back-home">← Back to Home</a>
+    </header>
+
+    <main class="login-wrapper">
+
+        <section class="login-info">
+            <p class="tag">WELCOME TO CCI ED UCONNECT</p>
+            <h1>Your Learning Journey Starts Here.</h1>
+            <p class="info-text">
+                Access your classes, study materials, tests,
+                attendance and academic progress in one place.
+            </p>
+
+            <div class="info-points">
+                <p>✓ Smart Learning Platform</p>
+                <p>✓ Easy Student Management</p>
+                <p>✓ Track Your Progress</p>
+            </div>
+        </section>
+
+        <section class="login-card">
+
+            <div class="card-heading">
+                <h2>Welcome Back!</h2>
+                <p>Login to your account</p>
+            </div>
+
+            <h3 class="role-heading">Select Your Role</h3>
+
+            <div class="role-options">
+                <button class="role-btn active" data-role="Student">
+                    🎓 Student
+                </button>
+
+                <button class="role-btn" data-role="Teacher">
+                    👨‍🏫 Teacher
+                </button>
+
+                <button class="role-btn" data-role="Admin">
+                    🛡️ Admin
+                </button>
+            </div>
+
+            <form id="loginForm">
+
+                <label id="roleLabel">Student Login</label>
+
+                <div class="input-group">
+                    <span>✉</span>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <label>Password</label>
+
+                <div class="input-group">
+                    <span>🔒</span>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                        minlength="6"
+                    >
+                    <button type="button" id="togglePassword">
+                        Show
+                    </button>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember">
+                        <input type="checkbox" id="remember">
+                        Remember me
+                    </label>
+
+                    <a href="#" id="forgotPassword">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="login-submit">
+                    Login to Dashboard →
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+            <div class="card-footer">
+                Don't have an account?
+                <span>Contact your coaching administrator.</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Chhattisgarh Coaching Institute |
+        CCI EduConnect
+    </footer>
+
+    <script src="login.js"></script>
+</body>
+</html>

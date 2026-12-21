@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCI EduConnect - Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">CCI</div>
+      <div><b>CCI EduConnect</b><small>Admin Portal</small></div>
+    </div>
+
+    <div class="admin-profile">
+      <div class="avatar">A</div>
+      <div><b>Main Administrator</b><small id="adminEmail">Admin Account</small></div>
+    </div>
+
+    <p class="nav-heading">ADMIN MENU</p>
+    <nav id="adminNav">
+      <button class="nav-item active" data-page="overview">▦ &nbsp; Dashboard</button>
+      <button class="nav-item" data-page="teachers">♙ &nbsp; Teachers</button>
+      <button class="nav-item" data-page="students">♧ &nbsp; Students</button>
+      <button class="nav-item" data-page="classes">▤ &nbsp; Classes & Subjects</button>
+      <button class="nav-item" data-page="assignments">✓ &nbsp; Teacher Assignments</button>
+      <button class="nav-item" data-page="fees">₹ &nbsp; Fee Management</button>
+      <button class="nav-item" data-page="announcements">♢ &nbsp; Announcements</button>
+      <button class="nav-item" data-page="timetable">◷ &nbsp; Timetable</button>
+      <button class="nav-item" data-page="reports">▥ &nbsp; Reports</button>
+    </nav>
+
+    <button class="logout" id="logoutBtn">↪ &nbsp; Logout</button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <div>
+        <h2 id="pageTitle">Dashboard Overview</h2>
+        <p id="currentDate"></p>
+      </div>
+      <span class="admin-tag">MAIN ADMIN</span>
+    </header>
+
+    <div class="warning" id="loginWarning" hidden>
+      <h2>Admin Login Required</h2>
+      <p>Please log in using your Admin role.</p>
+      <a href="login.html">Go to Login</a>
+    </div>
+
+    <div id="adminContent">
+
+      <!-- OVERVIEW -->
+      <section class="page active" id="overview">
+        <div class="hero">
+          <div>
+            <small>CCI EDUCONNECT MANAGEMENT</small>
+            <h1>Welcome, Admin!</h1>
+            <p>Manage your coaching institute from one place.</p>
+          </div>
+          <div class="hero-icon">✦</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card"><span>Total Teachers</span><b id="totalTeachers">0</b><small>Registered teachers</small></div>
+          <div class="stat-card"><span>Total Students</span><b id="totalStudents">0</b><small>Registered students</small></div>
+          <div class="stat-card"><span>Total Classes</span><b id="totalClasses">7</b><small>Class 6 to 12</small></div>
+          <div class="stat-card"><span>Fee Collected</span><b id="totalCollected">₹0</b><small>Recorded payments</small></div>
+        </div>
+
+        <div class="two-column">
+          <div class="panel">
+            <h3>Quick Actions</h3>
+            <div class="quick-actions">
+              <button data-go="teachers">＋ Add Teacher</button>
+              <button data-go="students">＋ Add Student</button>
+              <button data-go="assignments">✓ Assign Teacher</button>
+              <button data-go="fees">₹ Record Fee</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Recent Activity</h3>
+            <div id="recentActivity">No activity recorded yet.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEACHERS -->
+      <section class="page" id="teachers">
+        <div class="section-heading"><div><h2>Teacher Management</h2><p>Create and manage teacher accounts.</p></div></div>
+
+        <div class="panel">
+          <h3 id="teacherFormHeading">Add New Teacher</h3>
+          <form id="teacherForm">
+            <input type="hidden" id="teacherEditEmail">
+            <div class="form-grid">
+              <div><label>Teacher Name</label><input id="teacherName" required placeholder="Enter full name"></div>
+              <div><label>Email Address</label><input id="teacherEmail" type="email" required placeholder="teacher@example.com"></div>
+              <div><label>Phone Number</label><input id="teacherPhone" type="tel" placeholder="Phone number"></div>
+              <div><label>Temporary Password</label><input id="teacherPassword" type="password" minlength="6" placeholder="At least 6 characters"></div>
+            </div>
+            <p class="hint">Demo note: Password is not securely authenticated in this frontend version.</p>
+            <p class="message" id="teacherMessage"></p>
+            <button class="primary">Save Teacher</button>
+            <button type="button" class="secondary" id="cancelTeacherEdit" hidden>Cancel Edit</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>Registered Teachers</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Assignments</th><th>Actions</th></tr></thead>
+            <tbody id="teachersTable"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- STUDENTS -->
+      <section class="page" id="students">
+        <div class="section-heading"><div><h2>Student Management</h2><p>Add students and maintain their records.</p></div></div>
+
+        <div class="panel">
+          <h3 id="studentFormHeading">Add New Student</h3>
+          <form id="studentForm">
+            <input type="hidden" id="studentEditId">
+            <div class="form-grid">
+              <div><label>Student Name</label><input id="studentName" required></div>
+              <div><label>Student ID / Roll Number</label><input id="studentId" required></div>
+              <div><label>Email</label><input id="studentEmail" type="email"></div>
+              <div><label>Phone Number</label><input id="studentPhone" type="tel"></div>
+              <div><label>Class</label><select id="studentClass" required></select></div>
+              <div><label>Parent / Guardian Name</label><input id="parentName"></div>
+            </div>
+            <p class="message" id="studentMessage"></p>
+            <button class="primary">Save Student</button>
+            <button type="button" class="secondary" id="cancelStudentEdit" hidden>Cancel Edit</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading"><h3>Student Records</h3><select id="studentFilter"><option value="">All Classes</option></select></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Student ID</th><th>Name</th><th>Class</th><th>Phone</th><th>Actions</th></tr></thead>
+            <tbody id="studentsTable"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- CLASSES -->
+      <section class="page" id="classes">
+        <div class="section-heading"><div><h2>Classes & Subjects</h2><p>Manage the academic structure from Class 6 to Class 12.</p></div></div>
+        <div class="panel">
+          <h3>Available Classes</h3>
+          <div id="classSubjectList"></div>
+        </div>
+        <div class="panel">
+          <h3>Add a Subject</h3>
+          <form id="subjectForm">
+            <label>Choose Class</label><select id="subjectClass"></select>
+            <label>Subject Name</label><input id="subjectName" required placeholder="Example: Mathematics">
+            <p class="message" id="subjectMessage"></p>
+            <button class="primary">Add Subject</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ASSIGNMENTS -->
+      <section class="page" id="assignments">
+        <div class="section-heading"><div><h2>Teacher Assignments</h2><p>Assign one or multiple classes and subjects to each teacher.</p></div></div>
+        <div class="panel">
+          <h3>Assign Classes & Subjects</h3>
+          <form id="assignmentForm">
+            <label>Select Teacher</label><select id="assignmentTeacher" required></select>
+            <div class="form-grid">
+              <div><label>Class</label><select id="assignmentClass"></select></div>
+              <div><label>Subject</label><select id="assignmentSubject"></select></div>
+            </div>
+            <p class="hint">Add each class-subject combination separately. A teacher can have multiple assignments.</p>
+            <p class="message" id="assignmentMessage"></p>
+            <button class="primary">Add Assignment</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>Current Teacher Assignments</h3>
+          <div id="assignmentsList"></div>
+        </div>
+      </section>
+
+      <!-- FEES -->
+      <section class="page" id="fees">
+        <div class="section-heading"><div><h2>Fee Management</h2><p>Maintain fee records and payment entries.</p></div></div>
+        <div class="stats fee-stats">
+          <div class="stat-card"><span>Total Fees</span><b id="feeExpected">₹0</b></div>
+          <div class="stat-card"><span>Collected</span><b id="feeCollected">₹0</b></div>
+          <div class="stat-card"><span>Pending</span><b id="feePending">₹0</b></div>
+        </div>
+        <div class="panel">
+          <h3>Record Student Fee</h3>
+          <form id="feeForm">
+            <label>Student</label><select id="feeStudent" required></select>
+            <div class="form-grid">
+              <div><label>Total Course Fee (₹)</label><input type="number" id="feeTotal" min="0" required></div>
+              <div><label>Amount Paid Now (₹)</label><input type="number" id="feePaid" min="0" required></div>
+              <div><label>Payment Date</label><input type="date" id="feeDate" required></div>
+              <div><label>Payment Mode</label><select id="feeMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Other</option></select></div>
+            </div>
+            <label>Receipt / Reference Number</label><input id="feeReference" placeholder="Optional">
+            <p class="message" id="feeMessage"></p>
+            <button class="primary">Save Fee Record</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>Fee Records</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Student</th><th>Class</th><th>Total Fee</th><th>Paid</th><th>Pending</th><th>Date</th><th>Mode</th></tr></thead>
+            <tbody id="feesTable"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- ANNOUNCEMENTS -->
+      <section class="page" id="announcements">
+        <div class="section-heading"><div><h2>Institute Announcements</h2><p>Publish notices for students and teachers.</p></div></div>
+        <div class="panel">
+          <form id="adminAnnouncementForm">
+            <label>Announcement Title</label><input id="adminAnnouncementTitle" required>
+            <label>Audience</label><select id="announcementAudience"><option value="all">Everyone</option><option value="students">Students</option><option value="teachers">Teachers</option></select>
+            <label>Class (optional)</label><select id="announcementClass"><option value="">All Classes</option></select>
+            <label>Message</label><textarea id="adminAnnouncementText" rows="4" required></textarea>
+            <label>Priority</label><select id="adminAnnouncementPriority"><option>Normal</option><option>Important</option><option>Urgent</option></select>
+            <p class="message" id="adminAnnouncementMessage"></p>
+            <button class="primary">Publish Announcement</button>
+          </form>
+        </div>
+        <div class="panel"><h3>Published Announcements</h3><div id="adminAnnouncementsList"></div></div>
+      </section>
+
+      <!-- TIMETABLE -->
+      <section class="page" id="timetable">
+        <div class="section-heading"><div><h2>Institute Timetable</h2><p>Set class and subject schedules.</p></div></div>
+        <div class="panel">
+          <form id="adminTimetableForm">
+            <label>Class</label><select id="adminTimeClass"></select>
+            <label>Subject</label><select id="adminTimeSubject"></select>
+            <label>Teacher</label><select id="adminTimeTeacher"></select>
+            <label>Day</label><select id="adminTimeDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+            <div class="form-grid">
+              <div><label>Start Time</label><input type="time" id="adminTimeStart" required></div>
+              <div><label>End Time</label><input type="time" id="adminTimeEnd" required></div>
+            </div>
+            <label>Room</label><input id="adminTimeRoom" placeholder="Room 101">
+            <p class="message" id="adminTimeMessage"></p>
+            <button class="primary">Save Timetable</button>
+          </form>
+        </div>
+        <div class="panel"><h3>Timetable Records</h3><div id="adminTimetableList"></div></div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="page" id="reports">
+        <div class="section-heading"><div><h2>Institute Reports</h2><p>View current records and download basic CSV reports.</p></div></div>
+        <div class="panel">
+          <h3>Download Reports</h3>
+          <p class="hint">CSV files can be opened in Excel or Google Sheets.</p>
+          <div class="quick-actions">
+            <button id="exportStudents">Download Students CSV</button>
+            <button id="exportTeachers">Download Teachers CSV</button>
+            <button id="exportFees">Download Fees CSV</button>
+            <button id="exportAttendance">Download Attendance CSV</button>
+          </div>
+        </div>
+        <div class="panel"><h3>Attendance Summary</h3><div id="attendanceReport"></div></div>
+      </section>
+
+    </div>
+  </main>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>

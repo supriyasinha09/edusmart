@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard | CCI EduConnect</title>
+  <link rel="stylesheet" href="teacher.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <h2>CCI <span>EduConnect</span></h2>
+    <p class="role">TEACHER PANEL</p>
+    <nav>
+      <button class="nav-btn active" data-page="overview">Overview</button>
+      <button class="nav-btn" data-page="classes">My Classes</button>
+      <button class="nav-btn" data-page="attendance">Attendance</button>
+      <button class="nav-btn" data-page="materials">Study Material</button>
+      <button class="nav-btn" data-page="homework">Homework</button>
+      <button class="nav-btn" data-page="marks">Tests & Marks</button>
+      <button class="nav-btn" data-page="announcements">Announcements</button>
+      <button class="nav-btn" data-page="doubts">Student Doubts</button>
+      <button class="nav-btn" data-page="tests">Schedule Tests</button>
+      <button class="nav-btn" data-page="timetable">Timetable</button>
+    </nav>
+    <button id="logoutBtn" class="logout">Logout</button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menuToggle" class="menu-toggle">☰</button>
+      <div>
+        <h1 id="pageTitle">Overview</h1>
+        <p id="teacherEmail"></p>
+      </div>
+    </header>
+
+    <div id="loginWarning" class="warning" hidden>
+      Teacher login required. Please login again.
+      <a href="login.html">Go to Login</a>
+    </div>
+
+    <div id="teacherContent" hidden>
+      <section class="page active" id="overview">
+        <h2>Welcome, <span id="teacherName">Teacher</span>!</h2>
+        <div class="stats">
+          <article class="stat"><h3>Assigned Classes</h3><strong id="classCount">0</strong></article>
+          <article class="stat"><h3>My Students</h3><strong id="studentCount">0</strong></article>
+          <article class="stat"><h3>Study Materials</h3><strong id="materialCount">0</strong></article>
+          <article class="stat"><h3>Homework</h3><strong id="homeworkCount">0</strong></article>
+        </div>
+        <h3>My Assigned Subjects</h3>
+        <div id="assignedList" class="cards"></div>
+      </section>
+
+      <section class="page" id="classes">
+        <h2>My Classes</h2>
+        <div id="classStudentList"></div>
+      </section>
+
+      <section class="page" id="attendance">
+        <h2>Mark Attendance</h2>
+        <form id="attendanceForm" class="panel">
+          <label>Class <select id="attendanceClass" required></select></label>
+          <label>Date <input type="date" id="attendanceDate" required></label>
+          <div id="attendanceStudents"></div>
+          <button type="submit">Save Attendance</button>
+          <p id="attendanceMessage" class="message"></p>
+        </form>
+      </section>
+
+      <section class="page" id="materials">
+        <h2>Upload Study Material</h2>
+        <form id="materialForm" class="panel">
+          <label>Class <select id="materialClass" required></select></label>
+          <label>Subject <select id="materialSubject" required></select></label>
+          <label>Title <input id="materialTitle" required placeholder="Chapter name / Notes title"></label>
+          <label>Select PDF or document <input type="file" id="materialFile" accept=".pdf,.doc,.docx,.ppt,.pptx" required></label>
+          <button type="submit">Upload Material</button>
+          <p id="materialMessage" class="message"></p>
+        </form>
+        <div id="materialsList"></div>
+      </section>
+
+      <section class="page" id="homework">
+        <h2>Give Homework</h2>
+        <form id="homeworkForm" class="panel">
+          <label>Class <select id="homeworkClass" required></select></label>
+          <label>Subject <select id="homeworkSubject" required></select></label>
+          <label>Title <input id="homeworkTitle" required></label>
+          <label>Instructions <textarea id="homeworkText" required></textarea></label>
+          <label>Due Date <input type="date" id="homeworkDue" required></label>
+          <button type="submit">Assign Homework</button>
+          <p id="homeworkMessage" class="message"></p>
+        </form>
+        <div id="homeworkList"></div>
+      </section>
+
+      <section class="page" id="marks">
+        <h2>Enter Test Marks</h2>
+        <form id="marksForm" class="panel">
+          <label>Class <select id="marksClass" required></select></label>
+          <label>Student <select id="marksStudent" required></select></label>
+          <label>Test Name <input id="marksTest" required></label>
+          <label>Maximum Marks <input type="number" id="maxMarks" min="1" required></label>
+          <label>Obtained Marks <input type="number" id="obtainedMarks" min="0" required></label>
+          <button type="submit">Save Marks</button>
+          <p id="marksMessage" class="message"></p>
+        </form>
+        <div id="marksList"></div>
+      </section>
+
+      <section class="page" id="announcements">
+        <h2>Send Announcement</h2>
+        <form id="announcementForm" class="panel">
+          <label>Class <select id="announcementClass" required></select></label>
+          <label>Title <input id="announcementTitle" required></label>
+          <label>Message <textarea id="announcementText" required></textarea></label>
+          <button type="submit">Publish Announcement</button>
+          <p id="announcementMessage" class="message"></p>
+        </form>
+        <div id="announcementList"></div>
+      </section>
+
+      <section class="page" id="doubts">
+        <h2>Student Doubts</h2>
+        <div id="doubtsList"></div>
+      </section>
+
+      <section class="page" id="tests">
+        <h2>Schedule a Test</h2>
+        <form id="testForm" class="panel">
+          <label>Class <select id="testClass" required></select></label>
+          <label>Subject <select id="testSubject" required></select></label>
+          <label>Test Title <input id="testTitle" required></label>
+          <label>Test Date <input type="date" id="testDate" required></label>
+          <label>Total Marks <input type="number" id="testTotal" min="1" required></label>
+          <button type="submit">Schedule Test</button>
+          <p id="testMessage" class="message"></p>
+        </form>
+        <div id="testsList"></div>
+      </section>
+
+      <section class="page" id="timetable">
+        <h2>My Timetable</h2>
+        <div id="timetableList"></div>
+      </section>
+    </div>
+  </main>
+  <script src="teacher.js"></script>
+</body>
+</html>

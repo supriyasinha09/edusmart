@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CCI EduConnect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="student.css">
+    
+</head>
+<body>
+<a href="index.html">Home</a>
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo">CCI</div>
+            <div>
+                <h2>CCI EduConnect</h2>
+                <small>Student Portal</small>
+            </div>
+        </div>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+            <a href="#dashboard-home" class="menu-link active">🏠 Dashboard</a>
+            <a href="#study" class="menu-link">📚 Study Materials</a>
+            <a href="#homework" class="menu-link">📝 Homework</a>
+            <a href="#tests" class="menu-link">💻 Online Tests</a>
+            <a href="#attendance" class="menu-link">📅 Attendance</a>
+            <a href="#doubts" class="menu-link">🙋 Ask Doubt</a>
+            <a href="#results" class="menu-link">🏆 My Results</a>
+            <a href="#announcements" class="menu-link">📢 Announcements</a>
+            <a href="#profile" class="menu-link">👤 My Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="index.html" class="logout-link">↩ Back to Home</a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <h2>Student Dashboard</h2>
+                    <p>Welcome to your learning space</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span class="notification">🔔</span>
+                <div class="user-mini">
+                    <div class="avatar">S</div>
+                    <div>
+                        <strong id="topStudentName">Student Name</strong>
+                        <small>Class 10th</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD HOME -->
+        <section id="dashboard-home" class="page-section">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-label">CCI EDUCONNECT</span>
+                    <h1>Hello, Student! 👋</h1>
+                    <p>Keep learning, keep growing. Your success starts here.</p>
+                    <a href="#study" class="banner-btn">Explore Study Material →</a>
+                </div>
+                <div class="banner-icon">🎓</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Academic Overview</h2>
+                    <p>Your learning progress at a glance</p>
+                </div>
+                <span class="date-display" id="currentDate"></span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card purple">
+                    <div class="stat-icon">📅</div>
+                    <p>Attendance</p>
+                    <h2 id="attendanceStat">92%</h2>
+                    <small>Updated by teacher</small>
+                </div>
+
+                <div class="stat-card blue">
+                    <div class="stat-icon">📊</div>
+                    <p>Average Marks</p>
+                    <h2>85%</h2>
+                    <small>Based on demo records</small>
+                </div>
+
+                <div class="stat-card orange">
+                    <div class="stat-icon">📝</div>
+                    <p>Pending Homework</p>
+                    <h2>03</h2>
+                    <small>Check your tasks</small>
+                </div>
+
+                <div class="stat-card green">
+                    <div class="stat-icon">🏆</div>
+                    <p>Completed Tests</p>
+                    <h2 id="completedTests">00</h2>
+                    <small>Tests completed here</small>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Access</h2>
+                    <p>Choose what you want to do today</p>
+                </div>
+            </div>
+
+            <div class="quick-grid">
+                <a href="#study" class="quick-card">
+                    <div class="quick-icon purple-bg">📚</div>
+                    <h3>Study Material</h3>
+                    <p>Notes, PDFs and chapter-wise resources</p>
+                    <span>Explore Materials →</span>
+                </a>
+
+                <a href="#homework" class="quick-card">
+                    <div class="quick-icon orange-bg">📝</div>
+                    <h3>Homework</h3>
+                    <p>Check homework and due dates</p>
+                    <span>View Homework →</span>
+                </a>
+
+                <a href="#tests" class="quick-card">
+                    <div class="quick-icon blue-bg">💻</div>
+                    <h3>Online Test</h3>
+                    <p>Attempt practice tests and check scores</p>
+                    <span>Start Test →</span>
+                </a>
+
+                <a href="#doubts" class="quick-card">
+                    <div class="quick-icon green-bg">🙋</div>
+                    <h3>Ask Doubt</h3>
+                    <p>Send your academic questions</p>
+                    <span>Ask Your Doubt →</span>
+                </a>
+            </div>
+
+            <div class="bottom-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Upcoming Tests</h3>
+                        <a href="#tests">View all</a>
+                    </div>
+                    <div class="list-item">
+                        <div class="subject-icon">➗</div>
+                        <div class="list-info">
+                            <strong>Mathematics</strong>
+                            <small>12 November 2026</small>
+                        </div>
+                        <span class="tag upcoming">Upcoming</span>
+                    </div>
+                    <div class="list-item">
+                        <div class="subject-icon">🧪</div>
+                        <div class="list-info">
+                            <strong>Science</strong>
+                            <small>15 November 2026</small>
+                        </div>
+                        <span class="tag upcoming">Upcoming</span>
+                    </div>
+                    <div class="list-item">
+                        <div class="subject-icon">📖</div>
+                        <div class="list-info">
+                            <strong>English</strong>
+                            <small>18 November 2026</small>
+                        </div>
+                        <span class="tag upcoming">Upcoming</span>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Latest Announcements</h3>
+                        <a href="#announcements">View all</a>
+                    </div>
+                    <div class="announcement-item">
+                        <strong>📢 Class Test Reminder</strong>
+                        <p>Prepare for your upcoming Mathematics test.</p>
+                        <small>Demo announcement</small>
+                    </div>
+                    <div class="announcement-item">
+                        <strong>📚 Study Material</strong>
+                        <p>Check the Study Materials section for resources.</p>
+                        <small>Demo announcement</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STUDY MATERIAL -->
+        <section id="study" class="page-section content-page">
+            <div class="page-title">
+                <span>📚</span>
+                <div>
+                    <h1>Study Materials</h1>
+                    <p>Access notes and learning resources.</p>
+                </div>
+            </div>
+
+            <div class="filter-row">
+                <label for="classFilter">Select Class</label>
+                <select id="classFilter">
+                    <option value="10">Class 10</option>
+                    <option value="6">Class 6</option>
+                    <option value="7">Class 7</option>
+                    <option value="8">Class 8</option>
+                    <option value="9">Class 9</option>
+                    <option value="11">Class 11</option>
+                    <option value="12">Class 12</option>
+                </select>
+            </div>
+
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">➗</div>
+                    <span class="subject-label">MATHEMATICS</span>
+                    <h3>Real Numbers</h3>
+                    <p>Class 10 · Chapter 1</p>
+                    <button class="primary-btn" onclick="showResource('Mathematics - Real Numbers')">View Details</button>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">🧪</div>
+                    <span class="subject-label">SCIENCE</span>
+                    <h3>Chemical Reactions</h3>
+                    <p>Class 10 · Chapter 1</p>
+                    <button class="primary-btn" onclick="showResource('Science - Chemical Reactions')">View Details</button>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">📖</div>
+                    <span class="subject-label">ENGLISH</span>
+                    <h3>Reading & Grammar</h3>
+                    <p>Class 10 · Learning Notes</p>
+                    <button class="primary-btn" onclick="showResource('English - Reading and Grammar')">View Details</button>
+                </div>
+            </div>
+
+            <div id="resourceMessage" class="notice-box">
+                Select View Details to see resource information. Actual notes and PDF files can be uploaded by the teacher after backend integration.
+            </div>
+        </section>
+
+        <!-- HOMEWORK -->
+        <section id="homework" class="page-section content-page">
+            <div class="page-title">
+                <span>📝</span>
+                <div>
+                    <h1>My Homework</h1>
+                    <p>Track your assignments and deadlines.</p>
+                </div>
+            </div>
+
+            <div class="homework-list">
+                <div class="homework-card">
+                    <div>
+                        <span class="subject-label">MATHEMATICS</span>
+                        <h3>Exercise 1.1</h3>
+                        <p>Complete questions from Chapter 1.</p>
+                        <small>Due: 15 November 2026</small>
+                    </div>
+                    <span class="tag pending">Pending</span>
+                </div>
+
+                <div class="homework-card">
+                    <div>
+                        <span class="subject-label">SCIENCE</span>
+                        <h3>Chapter 1 Questions</h3>
+                        <p>Write answers to the assigned questions.</p>
+                        <small>Due: 16 November 2026</small>
+                    </div>
+                    <span class="tag pending">Pending</span>
+                </div>
+
+                <div class="homework-card">
+                    <div>
+                        <span class="subject-label">ENGLISH</span>
+                        <h3>Grammar Worksheet</h3>
+                        <p>Complete the grammar practice worksheet.</p>
+                        <small>Due: 18 November 2026</small>
+                    </div>
+                    <span class="tag completed">Completed</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ONLINE TEST -->
+        <section id="tests" class="page-section content-page">
+            <div class="page-title">
+                <span>💻</span>
+                <div>
+                    <h1>Online Tests</h1>
+                    <p>Practice your concepts and improve your performance.</p>
+                </div>
+            </div>
+
+            <div class="test-card">
+                <div class="test-card-top">
+                    <div class="resource-icon">➗</div>
+                    <span class="tag upcoming">Available</span>
+                </div>
+                <h3>Mathematics Practice Test</h3>
+                <p>Class 10 · 5 Questions · 5 Marks</p>
+                <button class="primary-btn" id="startTestBtn">Start Test →</button>
+            </div>
+
+            <div id="testArea"></div>
+            <div id="testResult" class="result-box" hidden></div>
+        </section>
+
+        <!-- ATTENDANCE -->
+        <section id="attendance" class="page-section content-page">
+            <div class="page-title">
+                <span>📅</span>
+                <div>
+                    <h1>My Attendance</h1>
+                    <p>Your attendance is updated by your teacher.</p>
+                </div>
+            </div>
+
+            <div class="attendance-summary">
+                <div class="attendance-circle">
+                    <strong id="attendancePercent">92%</strong>
+                    <small>Attendance</small>
+                </div>
+                <div>
+                    <h2>Attendance Overview</h2>
+                    <p>Attendance will be marked manually by your teacher.</p>
+                    <p class="muted">No student mobile check-in is required.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Recent Attendance Records</h3>
+                <p class="muted">Your teacher's saved attendance records will appear here once the system is connected to a database.</p>
+                <div class="notice-box">No live attendance records are connected in this demo.</div>
+            </div>
+        </section>
+
+        <!-- ASK DOUBT -->
+        <section id="doubts" class="page-section content-page">
+            <div class="page-title">
+                <span>🙋</span>
+                <div>
+                    <h1>Ask Your Doubt</h1>
+                    <p>Write your question clearly for your teacher.</p>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <form id="doubtForm">
+                    <label for="doubtSubject">Select Subject</label>
+                    <select id="doubtSubject" required>
+                        <option value="">Choose a subject</option>
+                        <option>Mathematics</option>
+                        <option>Science</option>
+                        <option>English</option>
+                        <option>Social Science</option>
+                        <option>Other</option>
+                    </select>
+
+                    <label for="doubtTitle">Question Title</label>
+                    <input type="text" id="doubtTitle" placeholder="Enter a short title" required>
+
+                    <label for="doubtMessage">Describe Your Doubt</label>
+                    <textarea id="doubtMessage" rows="5" placeholder="Write your question here..." required></textarea>
+
+                    <button type="submit" class="primary-btn">Submit Doubt</button>
+                    <p id="doubtFeedback" class="form-feedback" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>My Submitted Doubts</h3>
+                <div id="doubtHistory">
+                    <p class="muted">Your demo submissions will appear here on this browser.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULTS -->
+        
+<section id="results" class="page-section content-page">
+
+    <div class="page-title">
+        <span>🏆</span>
+        <div>
+            <h1>My Test Performance</h1>
+            <p>Online and offline examination records.</p>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card purple">
+            <div class="stat-icon">💻</div>
+            <p>Online Test Average</p>
+            <h2 id="onlineAverage">--</h2>
+        </div>
+
+        <div class="stat-card blue">
+            <div class="stat-icon">📝</div>
+            <p>Offline Test Average</p>
+            <h2 id="offlineAverage">--</h2>
+        </div>
+
+        <div class="stat-card green">
+            <div class="stat-icon">🏆</div>
+            <p>Total Tests</p>
+            <h2 id="totalTests">0</h2>
+        </div>
+
+        <div class="stat-card orange">
+            <div class="stat-icon">📊</div>
+            <p>Overall Average</p>
+            <h2 id="overallAverage">--</h2>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h3>Test History</h3>
+            <select id="testTypeFilter">
+                <option value="all">All Tests</option>
+                <option value="online">Online Tests</option>
+                <option value="offline">Offline Tests</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="marks-table">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Test Name</th>
+                        <th>Type</th>
+                        <th>Marks</th>
+                        <th>Percentage</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="marksTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+
+        <!-- ANNOUNCEMENTS -->
+        <section id="announcements" class="page-section content-page">
+            <div class="page-title">
+                <span>📢</span>
+                <div>
+                    <h1>Announcements</h1>
+                    <p>Important updates from your coaching institute.</p>
+                </div>
+            </div>
+
+            <div class="panel announcement-item">
+                <strong>Mathematics Test Reminder</strong>
+                <p>Prepare for the upcoming Mathematics practice test.</p>
+                <small>Demo announcement</small>
+            </div>
+
+            <div class="panel announcement-item">
+                <strong>Study Material Update</strong>
+                <p>New learning resources will be added by your teacher.</p>
+                <small>Demo announcement</small>
+            </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profile" class="page-section content-page">
+            <div class="page-title">
+                <span>👤</span>
+                <div>
+                    <h1>My Profile</h1>
+                    <p>Your student information.</p>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <div class="avatar large-avatar">S</div>
+                <h2 id="profileName">Student Name</h2>
+                <p>Class 10th · CCI EduConnect</p>
+                <div class="profile-details">
+                    <p><strong>Student Name:</strong> <span id="profileNameDetail">Student Name</span></p>
+                    <p><strong>Class:</strong> 10th</p>
+                    <p><strong>Institute:</strong> Chhattisgarh Coaching Institute</p>
+                </div>
+                <p class="muted">Demo profile. Your details can be loaded from your student account after backend integration.</p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            © 2026 CCI EduConnect | Chhattisgarh Coaching Institute
+        </footer>
+
+    </main>
+</div>
+
+<script src="student.js"></script>
+</body>
+</html>
