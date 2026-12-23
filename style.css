@@ -359,3 +359,43 @@ footer p {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Login / Sign Up Buttons on Landing Page */
+.nav-login-btn {
+    background: #2563eb;
+    color: #ffffff !important;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.nav-login-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.secondary-btn {
+    display: inline-block;
+    padding: 13px 26px;
+    border-radius: 10px;
+    border: 2px solid #2563eb;
+    color: #2563eb;
+    background: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.secondary-btn:hover {
+    background: #eff6ff;
+    transform: translateY(-2px);
+}

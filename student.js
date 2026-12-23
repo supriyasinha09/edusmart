@@ -18,8 +18,15 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // STUDENT NAME - DEMO
-    const studentName = "Student Name";
+    // STUDENT NAME - FROM SESSION
+    let session = null;
+    try {
+        session = JSON.parse(localStorage.getItem("cciSession"));
+    } catch {
+        session = null;
+    }
+
+    const studentName = (session && session.name) ? session.name : "Student Name";
 
     document.getElementById("topStudentName").textContent = studentName;
     document.getElementById("profileName").textContent = studentName;
